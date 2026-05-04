@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f1117;
+    color: #e2e8f0;
+    padding: 30px;
+    width: 1400px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 28px;
+  }
+
+  .arch {
+    display: grid;
+    grid-template-columns: 220px 220px 480px 250px;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .layer {
+    border-radius: 12px;
+    padding: 14px;
+    border: 1.5px solid;
+  }
+  .layer-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* Couche 1 */
+  .c1 { background: #0d2137; border-color: #1e6fa8; }
+  .c1 .layer-title { color: #38bdf8; }
+
+  /* Couche 2 */
+  .c2 { background: #1a1a2e; border-color: #7c3aed; }
+  .c2 .layer-title { color: #a78bfa; }
+
+  /* Couche 3 */
+  .c3 { background: #0f2820; border-color: #16a34a; }
+  .c3 .layer-title { color: #4ade80; }
+
+  /* Couche 4 */
+  .c4 { background: #1f1a10; border-color: #ca8a04; }
+  .c4 .layer-title { color: #fbbf24; }
+
+  .box {
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    border-left: 3px solid;
+  }
+  .box-title {
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .box ul {
+    padding-left: 14px;
+    color: #cbd5e1;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .box p {
+    color: #cbd5e1;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 3px;
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 10px;
+    margin: 2px 2px 0 0;
+    color: #e2e8f0;
+  }
+
+  /* colors per layer */
+  .c1 .box { border-color: #0ea5e9; }
+  .c2 .box { border-color: #8b5cf6; }
+  .c3 .box { border-color: #22c55e; }
+  .c4 .box { border-color: #eab308; }
+
+  /* arrows row */
+  .arrows {
+    display: grid;
+    grid-template-columns: 220px 220px 480px 250px;
+    gap: 16px;
+    align-items: center;
+    margin: 10px 0;
+    position: relative;
+  }
+  .arrow-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    position: relative;
+  }
+  .arrow-full {
+    grid-column: 1 / 5;
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 10px;
+  }
+  .arrow-full .line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, #38bdf8, #8b5cf6, #22c55e, #fbbf24);
+    position: relative;
+  }
+  .arrow-full .arrowhead {
+    width: 0; height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 10px solid #fbbf24;
+  }
+  .arrow-label {
+    font-size: 10px;
+    color: #64748b;
+    text-align: center;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  /* sub-boxes inside c3 */
+  .c3-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .c3-inner .box { margin-bottom: 0; }
+
+  /* workflow boxes */
+  .wf {
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    background: rgba(255,255,255,0.04);
+    border: 1px dashed rgba(255,255,255,0.15);
+  }
+  .wf-title { font-weight: 700; color: #86efac; margin-bottom: 4px; font-size: 11px; }
+  .wf p { color: #94a3b8; font-size: 10.5px; line-height: 1.6; }
+
+  /* bottom workflows */
+  .workflows {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .wf-block {
+    background: #111827;
+    border-radius: 10px;
+    border: 1px solid #1f2937;
+    padding: 14px;
+  }
+  .wf-block h3 { font-size: 12px; color: #e2e8f0; margin-bottom: 8px; font-weight: 700; }
+  .flow-step {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .step {
+    background: rgba(255,255,255,0.07);
+    border-radius: 5px;
+    padding: 3px 8px;
+    color: #e2e8f0;
+    white-space: nowrap;
+  }
+  .arrow-s { color: #4b5563; font-size: 14px; }
+
+  /* DB section */
+  .db-section {
+    margin-top: 16px;
+    background: #111827;
+    border-radius: 10px;
+    border: 1px solid #1f2937;
+    padding: 14px;
+  }
+  .db-section h3 { font-size: 12px; color: #e2e8f0; margin-bottom: 10px; font-weight: 700; }
+  .tables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .table-box {
+    background: rgba(255,255,255,0.04);
+    border-radius: 7px;
+    border: 1px solid #1f2937;
+    padding: 9px;
+    font-size: 11px;
+  }
+  .table-box .t-name { font-weight: 700; color: #38bdf8; margin-bottom: 5px; font-size: 11px; }
+  .table-box .col { color: #94a3b8; font-size: 10.5px; line-height: 1.7; }
+  .col-type { color: #6b7280; font-size: 10px; }
+
+  /* Team */
+  .team {
+    margin-top: 16px;
+    background: #111827;
+    border-radius: 10px;
+    border: 1px solid #1f2937;
+    padding: 14px;
+  }
+  .team h3 { font-size: 12px; color: #e2e8f0; margin-bottom: 10px; font-weight: 700; }
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .member {
+    background: rgba(255,255,255,0.04);
+    border-radius: 7px;
+    padding: 9px;
+    font-size: 11px;
+    border-top: 2px solid;
+  }
+  .member:nth-child(1) { border-color: #38bdf8; }
+  .member:nth-child(2) { border-color: #8b5cf6; }
+  .member:nth-child(3) { border-color: #22c55e; }
+  .member:nth-child(4) { border-color: #fbbf24; }
+  .member .name { font-weight: 700; color: #e2e8f0; margin-bottom: 4px; font-size: 11px; }
+  .member .role { color: #94a3b8; font-size: 10.5px; line-height: 1.6; }
+
+  /* security */
+  .security {
+    margin-top: 16px;
+    background: #111827;
+    border-radius: 10px;
+    border: 1px solid #1f2937;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .sec-item { font-size: 11px; }
+  .sec-item .si-title { font-weight: 700; color: #f87171; margin-bottom: 3px; }
+  .sec-item p { color: #94a3b8; font-size: 10.5px; line-height: 1.6; }
+
+  .section-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #4b5563;
+    margin: 18px 0 8px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<h1>3SMS — Smart Stock & Storage Monitoring System</h1>
+<p class="subtitle">Architecture Technique Complète · Team AutoSmart · Avril 2026</p>
+
+<!-- Main 4-layer grid -->
+<div class="arch">
+
+  <!-- C1 -->
+  <div class="layer c1">
+    <div class="layer-title">Couche 1 · Edge Devices</div>
+
+    <div class="box">
+      <div class="box-title">ESP32 MakerBoard Wi-Fi/4G</div>
+      <p>Microcontrôleur principal · C++ / Arduino / PlatformIO</p>
+    </div>
+
+    <div class="box">
+      <div class="box-title">Capteurs</div>
+      <ul>
+        <li>BME280 I2C (0x76/0x77)</li>
+        <li>Température · Humidité · Pression</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <div class="box-title">Signalisation locale</div>
+      <ul>
+        <li>LED verte (pin 32) — OK</li>
+        <li>LED rouge (pin 33) — Alarme</li>
+        <li>Buzzer (pin 26) — Sonore</li>
+        <li>TM1637 4-digits — Afficheur</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <div class="box-title">Boutons</div>
+      <ul>
+        <li>Pin 35 — Stop alarme</li>
+        <li>Pin 34 — Reset WiFi (2x clic)</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <div class="box-title">Firmware (fonctions clés)</div>
+      <ul>
+        <li>setupWiFi() — portail captif</li>
+        <li>verifierConditions() — seuils</li>
+        <li>afficherAlerte() — TM1637</li>
+        <li>envoyerMQTT() — 1500ms</li>
+      </ul>
+    </div>
+
+    <div style="font-size:10px;color:#475569;margin-top:4px;text-align:center;">
+      JSON → topic <strong style="color:#38bdf8">3SMS</strong> · TLS 8883
+    </div>
+  </div>
+
+  <!-- C2 -->
+  <div class="layer c2">
+    <div class="layer-title">Couche 2 · Transport</div>
+
+    <div class="box">
+      <div class="box-title">HiveMQ Cloud (MQTT Broker)</div>
+      <ul>
+        <li>Port 8883 — TLS 1.2</li>
+        <li>Auth username/password</li>
+        <li>Topic : <strong>3SMS</strong></li>
+        <li>Client : ESP32_STORAGE</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <div class="box-title">Node-RED</div>
+      <ul>
+        <li>Souscription topic 3SMS</li>
+        <li>Parsing payload JSON</li>
+        <li>Visualisation temps réel</li>
+        <li>Logs structurés</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <div class="box-title">Webhook FusionAI</div>
+      <p>Point d'entrée HTTP → déclenche les workflows d'automatisation IA</p>
+    </div>
+
+    <div class="box">
+      <div class="box-title">Timer Stock (24h)</div>
+      <p>Déclencheur périodique pour l'analyse des stocks et génération des commandes</p>
+    </div>
+
+    <div style="font-size:10px;color:#475569;margin-top:4px;text-align:center;">
+      Payload : Stock_id · temperature · humidite · pression · alarme
+    </div>
+  </div>
+
+  <!-- C3 -->
+  <div class="layer c3">
+    <div class="layer-title">Couche 3 · Traitement & IA (FusionAI)</div>
+
+    <div class="c3-inner">
+      <div class="box">
+        <div class="box-title">Workflow IoT (temps réel)</div>
+        <ul>
+          <li>Manual/Auto Trigger</li>
+          <li>Agent IA orchestrateur</li>
+          <li>Google LLM (analyse)</li>
+          <li>Google LLM1 (contextuel)</li>
+          <li>Function1/2 (JS transform)</li>
+          <li>Postgres Action (R/W)</li>
+          <li>Google Docs (rapport)</li>
+          <li>Slack Action + Gmail</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <div class="box-title">Workflow Stock/RSS (24h)</div>
+        <ul>
+          <li>Timer 24h / Manual Trigger</li>
+          <li>RSS Feed Parser (veille prix)</li>
+          <li>Postgres Action (niveaux)</li>
+          <li>Agent IA (stock + marché)</li>
+          <li>Google LLM1 (rédaction)</li>
+          <li>Function3 (bon commande)</li>
+          <li>Google Docs2 (rapport)</li>
+          <li>Log4 (journalisation)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:8px;">
+      <div class="box-title">Base de Données — PostgreSQL / Supabase</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px;">
+        <div style="font-size:10.5px;">
+          <div style="color:#4ade80;font-weight:700;margin-bottom:3px;">produits</div>
+          <div style="color:#94a3b8;line-height:1.7;">id UUID<br>nom / reference<br>stock · seuil<br>ventes_jour<br>categorie</div>
+        </div>
+        <div style="font-size:10.5px;">
+          <div style="color:#4ade80;font-weight:700;margin-bottom:3px;">mesures_iot</div>
+          <div style="color:#94a3b8;line-height:1.7;">temperature<br>humidite<br>pression<br>alerte (bool)<br>status</div>
+        </div>
+        <div style="font-size:10.5px;">
+          <div style="color:#4ade80;font-weight:700;margin-bottom:3px;">alertes</div>
+          <div style="color:#94a3b8;line-height:1.7;">type<br>niveau<br>(info/warning/<br>critical)<br>traitee (bool)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C4 -->
+  <div class="layer c4">
+    <div class="layer-title">Couche 4 · Sorties Utilisateurs</div>
+
+    <div class="box">
+      <div class="box-title">Email / Slack</div>
+      <ul>
+        <li>Alertes anomalie IoT</li>
+        <li>Recommandations IA</li>
+        <li>Niveau de risque</li>
+      </ul>
+      <div style="margin-top:5px;font-size:10px;color:#6b7280;">→ Responsable supply chain</div>
+    </div>
+
+    <div class="box">
+      <div class="box-title">Alertes Locales</div>
+      <ul>
+        <li>LED rouge (pin 33)</li>
+        <li>Buzzer (pin 26)</li>
+        <li>Bouton-poussoir</li>
+      </ul>
+      <div style="margin-top:5px;font-size:10px;color:#6b7280;">→ Magasinier sur place</div>
+    </div>
+
+    <div class="box">
+      <div class="box-title">Dashboard Web</div>
+      <ul>
+        <li>Login / Auth</li>
+        <li>Temp · Humidité · Pression (30s)</li>
+        <li>KPIs stock · Historique</li>
+        <li>Acquittement alertes</li>
+        <li>Configuration seuils</li>
+      </ul>
+      <div style="margin-top:5px;font-size:10px;color:#6b7280;">→ Tous profils métier</div>
+    </div>
+
+    <div class="box">
+      <div class="box-title">Commande Fournisseur</div>
+      <ul>
+        <li>Bon de commande PDF</li>
+        <li>Validation humaine</li>
+        <li>Formulaire FusionAI</li>
+      </ul>
+      <div style="margin-top:5px;font-size:10px;color:#6b7280;">→ Responsable achats</div>
+    </div>
+  </div>
+</div>
+
+<!-- Workflows résumés -->
+<p class="section-label">Flux de traitement complets</p>
+<div class="workflows">
+  <div class="wf-block">
+    <h3>Workflow IoT — Surveillance temps réel</h3>
+    <div class="flow-step">
+      <span class="step">ESP32 (1500ms)</span>
+      <span class="arrow-s">→</span>
+      <span class="step">MQTT HiveMQ (TLS)</span>
+      <span class="arrow-s">→</span>
+      <span class="step">Webhook FusionAI</span>
+      <span class="arrow-s">→</span>
+      <span class="step">Agent IA</span>
+      <span class="arrow-s">→</span>
+      <span class="step">Vérification seuils</span>
+    </div>
+    <div style="margin-top:8px;padding-left:8px;border-left:2px solid #ef4444;font-size:11px;color:#94a3b8;">
+      Si anomalie → LED/Buzzer local · Google Docs rapport · Slack/Email alerte · PostgreSQL log
+    </div>
+  </div>
+
+  <div class="wf-block">
+    <h3>Workflow Stock/RSS — Analyse périodique (24h)</h3>
+    <div class="flow-step">
+      <span class="step">Timer 24h</span>
+      <span class="arrow-s">→</span>
+      <span class="step">RSS Feed + PostgreSQL</span>
+      <span class="arrow-s">→</span>
+      <span class="step">Agent IA</span>
+      <span class="arrow-s">→</span>
+      <span class="step">Validation</span>
+    </div>
+    <div style="margin-top:8px;padding-left:8px;border-left:2px solid #22c55e;font-size:11px;color:#94a3b8;">
+      → Rapport Google Docs · Slack/Email · Bon de commande PDF fournisseur
+    </div>
+  </div>
+</div>
+
+<!-- Security -->
+<p class="section-label">Sécurité</p>
+<div class="security">
+  <div class="sec-item">
+    <div class="si-title">MQTT TLS</div>
+    <p>TLS 1.2 · Port 8883<br>Auth username/password<br>HiveMQ Cloud</p>
+  </div>
+  <div class="sec-item">
+    <div class="si-title">WiFi ESP32</div>
+    <p>Credentials en NVS<br>(flash ESP32)<br>WiFiManager portail captif</p>
+  </div>
+  <div class="sec-item">
+    <div class="si-title">FusionAI</div>
+    <p>Auth plateforme<br>Webhooks sécurisés<br>Accès restreint workflows</p>
+  </div>
+  <div class="sec-item">
+    <div class="si-title">PostgreSQL & Dashboard</div>
+    <p>Accès restreint aux services<br>Dashboard protégé auth<br>Sessions utilisateurs</p>
+  </div>
+</div>
+
+<!-- Team -->
+<p class="section-label">Équipe AutoSmart</p>
+<div class="team" style="padding:14px;">
+  <div class="team-grid">
+    <div class="member">
+      <div class="name">Elkhayati ELATTARI</div>
+      <div class="role">Infrastructure IoT<br>ESP32 · BME280 · Firmware<br>WiFiManager · MQTT TLS<br>LEDs · Buzzer · TM1637</div>
+    </div>
+    <div class="member">
+      <div class="name">Sabir ESSAAD</div>
+      <div class="role">Workflows FusionAI<br>Webhook MQTT→FusionAI<br>Workflow IoT + Stock<br>Google Docs · Slack · Gmail</div>
+    </div>
+    <div class="member">
+      <div class="name">Ichraq ELHANTATI</div>
+      <div class="role">Base de Données & Dashboard<br>Schéma PostgreSQL<br>Interface web monitoring<br>Tests intégration E2E</div>
+    </div>
+    <div class="member">
+      <div class="name">Hamza BELAHRACH</div>
+      <div class="role">Planification & Documentation<br>Jira Kanban · Sprints<br>Cahier des charges<br>Suivi Slack + livrables</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

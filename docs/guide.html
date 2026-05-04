@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation — Smart Stock & Storage Monitoring System (3SMS)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #38bdf8;
+    --bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --code-bg: #f8fafc;
+    --card-bg: #f8fafc;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    background: #fff;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    .no-print { display: none !important; }
+    .page-break { page-break-before: always; }
+    body { font-size: 12px; }
+    h1 { font-size: 24px !important; }
+    h2 { font-size: 18px !important; }
+    h3 { font-size: 14px !important; }
+    .cover { min-height: auto !important; padding: 60px 40px !important; }
+    a { color: var(--primary) !important; text-decoration: none; }
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #1e293b 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 40px;
+    color: white;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(99,102,241,.25);
+    border: 1px solid rgba(99,102,241,.4);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #a5b4fc;
+    margin-bottom: 28px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff 40%, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cover-sub {
+    font-size: 17px;
+    color: #94a3b8;
+    margin-bottom: 40px;
+    max-width: 600px;
+  }
+  .cover-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 50px;
+  }
+  .cover-tag {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .cover-meta {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 40px;
+  }
+
+  /* ─── CONTENT ─── */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  /* ─── TOC ─── */
+  .toc {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px 36px;
+    margin-bottom: 48px;
+  }
+  .toc h2 { font-size: 16px; color: var(--primary); margin-bottom: 18px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin: 6px 0; }
+  .toc a { color: var(--text); text-decoration: none; font-weight: 500; }
+  .toc a:hover { color: var(--primary); }
+  .toc-sub { list-style: disc; padding-left: 24px; }
+  .toc-sub li { font-size: 13px; color: var(--text-muted); margin: 3px 0; }
+
+  /* ─── SECTION ─── */
+  .section { margin-bottom: 56px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-num {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  h2 { font-size: 22px; font-weight: 700; color: var(--text); }
+  h3 { font-size: 16px; font-weight: 600; color: var(--text); margin: 24px 0 10px; }
+  h4 { font-size: 14px; font-weight: 600; color: var(--text-muted); margin: 18px 0 8px; text-transform: uppercase; letter-spacing: .05em; }
+  p  { margin-bottom: 14px; color: #334155; }
+
+  /* ─── CARDS ─── */
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+  .card-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .info-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .info-card-icon { font-size: 1.5rem; margin-bottom: 10px; }
+  .info-card h4 { margin: 0 0 6px; font-size: 13px; }
+  .info-card p  { font-size: 13px; margin: 0; color: var(--text-muted); }
+
+  /* ─── CODE ─── */
+  pre {
+    background: #0f172a;
+    border-radius: 10px;
+    padding: 20px 24px;
+    overflow-x: auto;
+    margin: 16px 0;
+    border: 1px solid #1e293b;
+  }
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.8;
+  }
+  p code, li code {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: #7c3aed;
+    font-size: 12px;
+  }
+
+  /* ─── STEPS ─── */
+  .steps { counter-reset: step; margin: 18px 0; }
+  .step {
+    display: flex; gap: 16px;
+    margin-bottom: 18px;
+    padding: 18px 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-body h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--text); text-transform: none; letter-spacing: 0; }
+  .step-body p  { margin: 0; font-size: 13px; color: var(--text-muted); }
+
+  /* ─── TABLE ─── */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  th {
+    background: #f1f5f9;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text);
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: #334155; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+
+  /* ─── BADGES ─── */
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge-green  { background: #dcfce7; color: #166534; }
+  .badge-blue   { background: #dbeafe; color: #1d4ed8; }
+  .badge-purple { background: #ede9fe; color: #6d28d9; }
+  .badge-orange { background: #ffedd5; color: #c2410c; }
+  .badge-red    { background: #fee2e2; color: #991b1b; }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin: 18px 0;
+    font-size: 13px;
+  }
+  .callout-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .callout-body h4 { margin: 0 0 4px; font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: inherit; }
+  .callout-body p  { margin: 0; }
+  .callout.info    { background: #eff6ff; border-left: 3px solid #3b82f6; color: #1d4ed8; }
+  .callout.warning { background: #fffbeb; border-left: 3px solid #f59e0b; color: #92400e; }
+  .callout.success { background: #f0fdf4; border-left: 3px solid #22c55e; color: #166534; }
+  .callout.danger  { background: #fef2f2; border-left: 3px solid #ef4444; color: #991b1b; }
+
+  /* ─── ARCH DIAGRAM ─── */
+  .arch {
+    background: #0f172a;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 20px 0;
+    text-align: center;
+    border: 1px solid #1e293b;
+  }
+  .arch-row { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 12px 0; flex-wrap: wrap; }
+  .arch-box {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    padding: 12px 20px;
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .arch-box small { display: block; font-size: 10px; font-weight: 400; color: #64748b; margin-top: 3px; }
+  .arch-arrow { color: #475569; font-size: 18px; }
+  .arch-label { font-size: 11px; color: #475569; text-align: center; margin-top: 8px; }
+
+  /* ─── FLOW ─── */
+  .flow-line { border-top: 1px dashed var(--border); margin: 8px 0; }
+
+  /* ─── PRINT BUTTON ─── */
+  .print-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(99,102,241,.4);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .print-btn:hover { background: var(--primary-dark); }
+
+  ul, ol { padding-left: 22px; margin-bottom: 14px; }
+  li { margin: 5px 0; color: #334155; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+</style>
+</head>
+<body>
+
+<!-- PRINT BUTTON -->
+<button class="print-btn no-print" onclick="window.print()">🖨️ Imprimer / Exporter PDF</button>
+
+<!-- ══════════════════════════════════════════
+     COVER
+══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-badge">Documentation Technique v1.0</div>
+  <h1>Smart Stock &amp; Storage<br>Monitoring System</h1>
+  <div class="cover-sub">Guide complet d'utilisation, d'installation et d'architecture du système 3SMS — surveillance IoT temps réel avec gestion automatisée des stocks.</div>
+  <div class="cover-tags">
+    <span class="cover-tag">⚡ ESP32 + BME280</span>
+    <span class="cover-tag">📡 MQTT / HiveMQ</span>
+    <span class="cover-tag">🗄️ Supabase PostgreSQL</span>
+    <span class="cover-tag">🌐 Node.js / Express</span>
+    <span class="cover-tag">📊 Chart.js</span>
+    <span class="cover-tag">🎭 Playwright Tests</span>
+  </div>
+  <div class="cover-meta">
+    Projet 3SMS — Avril 2026<br>
+    Plateforme web de surveillance IoT pour entrepôts et stockages automatisés
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CONTENT
+══════════════════════════════════════════ -->
+<div class="content">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h2>📋 Table des matières</h2>
+    <ol>
+      <li><a href="#sec1">Vue d'ensemble du projet</a></li>
+      <li><a href="#sec2">Architecture technique</a>
+        <ul class="toc-sub">
+          <li>Diagramme d'architecture</li>
+          <li>Flux de données</li>
+          <li>Frameworks et technologies</li>
+        </ul>
+      </li>
+      <li><a href="#sec3">Structure du projet</a></li>
+      <li><a href="#sec4">Prérequis et installation</a>
+        <ul class="toc-sub">
+          <li>Installation du backend</li>
+          <li>Installation du firmware ESP32</li>
+          <li>Configuration Supabase</li>
+        </ul>
+      </li>
+      <li><a href="#sec5">Démarrage du projet (A à Z)</a></li>
+      <li><a href="#sec6">Pages et fonctionnalités</a>
+        <ul class="toc-sub">
+          <li>Dashboard</li>
+          <li>Capteurs IoT</li>
+          <li>Commandes</li>
+          <li>Alertes</li>
+          <li>Stocks Auto</li>
+          <li>Boards WiFi</li>
+          <li>Paramètres</li>
+        </ul>
+      </li>
+      <li><a href="#sec7">Firmware ESP32 — Logique embarquée</a></li>
+      <li><a href="#sec8">Base de données — Schéma Supabase</a></li>
+      <li><a href="#sec9">API REST — Endpoints</a></li>
+      <li><a href="#sec10">Tests automatisés Playwright</a></li>
+      <li><a href="#sec11">Commandes de référence rapide</a></li>
+    </ol>
+  </div>
+
+  <!-- ══ 1. VUE D'ENSEMBLE ══ -->
+  <div class="section" id="sec1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Vue d'ensemble du projet</h2>
+    </div>
+    <p>Le système <strong>3SMS (Smart Stock &amp; Storage Monitoring System)</strong> est une plateforme complète de surveillance IoT et de gestion de stocks pour entrepôts ou Stocks de stockage. Il relie des capteurs physiques ESP32 à un tableau de bord web en temps réel via une infrastructure cloud moderne.</p>
+
+    <div class="card-grid">
+      <div class="info-card">
+        <div class="info-card-icon">🏭</div>
+        <h4>Surveillance physique</h4>
+        <p>3 capteurs ESP32/BME280 mesurent température, humidité et pression dans 3 Stocks de stockage (A, B, C) chaque seconde.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">⚠️</div>
+        <h4>Alertes intelligentes</h4>
+        <p>Déclenchement automatique d'alertes (LED rouge + buzzer + base de données) quand T° ou humidité sortent des seuils.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">📦</div>
+        <h4>Gestion des stocks</h4>
+        <p>Suivi des niveaux de stock de pièces automobiles avec seuils d'alerte, commandes fournisseurs et validation.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">📊</div>
+        <h4>Dashboard temps réel</h4>
+        <p>Interface web avec graphiques historiques, KPI cards et mises à jour live via Supabase Realtime (WebSocket).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 2. ARCHITECTURE ══ -->
+  <div class="section page-break" id="sec2">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Architecture technique</h2>
+    </div>
+
+    <h3>Diagramme d'architecture</h3>
+    <div class="arch">
+      <div class="arch-row">
+        <div class="arch-box" style="border-color:rgba(239,68,68,.4)">📡 ESP32 Board 1<small>Stock A — BME280</small></div>
+        <div class="arch-box" style="border-color:rgba(59,130,246,.4)">📡 ESP32 Board 2<small>Stock B — BME280</small></div>
+        <div class="arch-box" style="border-color:rgba(16,185,129,.4)">📡 ESP32 Board 3<small>Stock C — BME280</small></div>
+      </div>
+      <div class="arch-row"><div class="arch-arrow">↓ MQTT over TLS (port 8883)</div></div>
+      <div class="arch-row">
+        <div class="arch-box" style="border-color:rgba(249,115,22,.4)">🔀 HiveMQ Cloud<small>Broker MQTT — topic: 3SMS</small></div>
+      </div>
+      <div class="arch-row"><div class="arch-arrow">↓ Subscribe</div></div>
+      <div class="arch-row">
+        <div class="arch-box" style="border-color:rgba(99,102,241,.4)">⚙️ Backend Node.js/Express<small>Port 3000 — Bridge MQTT→Supabase</small></div>
+      </div>
+      <div class="arch-row"><div class="arch-arrow">↓ REST API (insert/update)</div></div>
+      <div class="arch-row">
+        <div class="arch-box" style="border-color:rgba(34,197,94,.4)">🗄️ Supabase (PostgreSQL)<small>Tables: mesures_iot, boards, stocks, commandes, alertes</small></div>
+      </div>
+      <div class="arch-row"><div class="arch-arrow">↑ Realtime WebSocket + REST</div></div>
+      <div class="arch-row">
+        <div class="arch-box" style="border-color:rgba(56,189,248,.4)">🌐 Dashboard HTML/CSS/JS<small>Servi statiquement par Express — Supabase JS v2</small></div>
+      </div>
+      <div class="arch-label">Navigateur ← HTTP → Backend → MQTT ← ESP32</div>
+    </div>
+
+    <h3>Flux de données</h3>
+    <div class="steps">
+      <div class="step"><div class="step-body">
+        <h4>Mesure physique</h4>
+        <p>L'ESP32 lit la température, l'humidité et la pression via le capteur BME280 toutes les <strong>1 seconde</strong>. Il évalue également les conditions d'alerte (T° hors [15–25°C] ou humidité hors [30–60%]).</p>
+      </div></div>
+      <div class="step"><div class="step-body">
+        <h4>Publication MQTT</h4>
+        <p>L'ESP32 publie un JSON sur le topic <code>3SMS</code> via HiveMQ Cloud (TLS port 8883) : <code>{"Stock_id":"Stock_3","temperature":22.5,"humidite":48,"pression":1013,"alarme":false,"ssid":"MonWiFi","ip":"192.168.1.42","rssi":-62}</code></p>
+      </div></div>
+      <div class="step"><div class="step-body">
+        <h4>Bridge backend</h4>
+        <p>Le backend Node.js, abonné au topic <code>3SMS</code>, reçoit le message, extrait le <code>board_id</code> depuis <code>Stock_id</code> (ex: "Stock_3" → 3), insère la mesure dans <code>mesures_iot</code>, met à jour <code>boards</code> (statut, IP, RSSI, SSID) et crée une alerte si <code>alarme=true</code>.</p>
+      </div></div>
+      <div class="step"><div class="step-body">
+        <h4>Mise à jour temps réel</h4>
+        <p>Supabase Realtime notifie le dashboard via WebSocket. Les valeurs des capteurs, les alertes et le statut des boards se mettent à jour <strong>sans rechargement de page</strong>.</p>
+      </div></div>
+    </div>
+
+    <h3>Frameworks et technologies</h3>
+    <table>
+      <thead><tr><th>Couche</th><th>Technologie</th><th>Version</th><th>Rôle</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-orange">Embarqué</span></td><td>Arduino / PlatformIO</td><td>ESP32</td><td>Lecture capteur, publication MQTT, affichage TM1637</td></tr>
+        <tr><td><span class="badge badge-orange">Embarqué</span></td><td>BME280</td><td>—</td><td>Capteur température / humidité / pression I²C</td></tr>
+        <tr><td><span class="badge badge-orange">Embarqué</span></td><td>PubSubClient</td><td>2.x</td><td>Client MQTT pour ESP32</td></tr>
+        <tr><td><span class="badge badge-orange">Embarqué</span></td><td>WiFiManager</td><td>2.x</td><td>Portail de configuration WiFi OTA</td></tr>
+        <tr><td><span class="badge badge-blue">Backend</span></td><td>Node.js</td><td>18+</td><td>Runtime JavaScript serveur</td></tr>
+        <tr><td><span class="badge badge-blue">Backend</span></td><td>Express.js</td><td>4.x</td><td>Serveur HTTP + API REST + static files</td></tr>
+        <tr><td><span class="badge badge-blue">Backend</span></td><td>MQTT.js</td><td>5.x</td><td>Client MQTT Node.js (connexion HiveMQ TLS)</td></tr>
+        <tr><td><span class="badge badge-blue">Backend</span></td><td>Supabase JS</td><td>v2</td><td>ORM PostgreSQL + Realtime</td></tr>
+        <tr><td><span class="badge badge-green">Base de données</span></td><td>Supabase</td><td>Cloud</td><td>PostgreSQL hébergé + Auth + Realtime WebSocket</td></tr>
+        <tr><td><span class="badge badge-purple">Frontend</span></td><td>HTML5 / CSS3 / JS</td><td>Vanilla</td><td>SPA sans framework — router custom</td></tr>
+        <tr><td><span class="badge badge-purple">Frontend</span></td><td>Chart.js</td><td>4.x</td><td>Graphiques linéaires température/humidité</td></tr>
+        <tr><td><span class="badge badge-purple">Frontend</span></td><td>Supabase JS v2</td><td>CDN</td><td>Requêtes DB directes + Realtime frontend</td></tr>
+        <tr><td><span class="badge badge-red">Tests</span></td><td>Playwright</td><td>1.59+</td><td>Tests E2E automatisés (20 tests)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ 3. STRUCTURE ══ -->
+  <div class="section page-break" id="sec3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Structure du projet</h2>
+    </div>
+    <pre><code>projet/
+├── backend/
+│   ├── src/
+│   │   └── index.js          ← Serveur Express + Bridge MQTT→Supabase
+│   ├── .env                  ← Variables d'environnement (SUPABASE_URL, KEY)
+│   ├── .env.example          ← Modèle de config
+│   └── package.json
+│
+├── dashboard/
+│   ├── index.html            ← SPA principale (app shell)
+│   ├── login.html            ← Page de connexion Supabase Auth
+│   ├── css/
+│   │   └── style.css         ← Design system complet (dark theme)
+│   └── js/
+│       ├── app.js            ← Logique SPA (router, pages, Realtime)
+│       └── dashboard.js      ← (réservé pour extensions)
+│
+├── firmware/   (PlatformIO — répertoire séparé)
+│   └── src/
+│       └── main.cpp          ← Firmware ESP32 (BME280, MQTT, TM1637)
+│
+├── tests/
+│   └── dashboard.spec.js     ← 20 tests Playwright E2E
+│
+├── docs/
+│   └── guide.html            ← Cette documentation
+│
+├── playwright.config.js      ← Config tests (baseURL localhost:3000)
+└── package.json              ← Scripts npm (test, test:headed, test:report)</code></pre>
+  </div>
+
+  <!-- ══ 4. PREREQUIS ══ -->
+  <div class="section" id="sec4">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Prérequis et installation</h2>
+    </div>
+
+    <h3>Prérequis système</h3>
+    <table>
+      <thead><tr><th>Outil</th><th>Version minimale</th><th>Lien</th></tr></thead>
+      <tbody>
+        <tr><td>Node.js</td><td>18.0+</td><td>nodejs.org</td></tr>
+        <tr><td>npm</td><td>9.0+</td><td>inclus avec Node.js</td></tr>
+        <tr><td>PlatformIO IDE</td><td>6.x</td><td>platformio.org (VS Code extension)</td></tr>
+        <tr><td>Navigateur moderne</td><td>Chrome / Firefox / Edge</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1. Installation du backend</h3>
+    <pre><code># Aller dans le dossier backend
+cd Desktop/proj/backend
+
+# Installer les dépendances Node.js
+npm install
+
+# Copier le fichier de config
+cp .env.example .env
+
+# Éditer .env avec vos clés Supabase
+# SUPABASE_URL=https://xxxx.supabase.co
+# SUPABASE_ANON_KEY=eyJhbGci...
+# PORT=3000</code></pre>
+
+    <div class="callout info">
+      <div class="callout-icon">ℹ️</div>
+      <div class="callout-body">
+        <h4>Clés Supabase</h4>
+        <p>Les clés sont disponibles dans votre tableau de bord Supabase sous <strong>Project Settings → API</strong>. Utilisez la clé <code>anon/public</code> pour le frontend et le backend.</p>
+      </div>
+    </div>
+
+    <h3>2. Installation du firmware ESP32</h3>
+    <div class="steps">
+      <div class="step"><div class="step-body">
+        <h4>Ouvrir PlatformIO</h4>
+        <p>Ouvrir VS Code avec l'extension PlatformIO. Ouvrir le dossier <code>Documents/PlatformIO/Projects/firmware</code>.</p>
+      </div></div>
+      <div class="step"><div class="step-body">
+        <h4>Configurer le Stock_id</h4>
+        <p>Dans <code>src/main.cpp</code>, ligne ~203, modifier <code>"Stock_3"</code> par <code>"Stock_1"</code>, <code>"Stock_2"</code> ou <code>"Stock_3"</code> selon le board à flasher.</p>
+      </div></div>
+      <div class="step"><div class="step-body">
+        <h4>Compiler et flasher</h4>
+        <p>Cliquer sur <strong>Upload</strong> (→) dans PlatformIO. Brancher l'ESP32 via USB avant. PlatformIO installe automatiquement toutes les bibliothèques.</p>
+      </div></div>
+      <div class="step"><div class="step-body">
+        <h4>Configurer le WiFi</h4>
+        <p>Au premier démarrage, l'ESP32 crée un point d'accès <code>ESP32_Config</code>. Se connecter dessus depuis un téléphone ou PC, entrer les identifiants WiFi. Les credentials sont sauvegardés en mémoire flash.</p>
+      </div></div>
+    </div>
+
+    <h3>3. Configuration Supabase</h3>
+    <p>Les tables nécessaires dans Supabase (PostgreSQL) :</p>
+    <table>
+      <thead><tr><th>Table</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>mesures_iot</code></td><td>Mesures temps réel (temperature, humidite, pression, alerte, board_id, created_at)</td></tr>
+        <tr><td><code>boards</code></td><td>État des ESP32 (nom, statut, ssid, ip_address, rssi, firmware_ver, derniere_vue)</td></tr>
+        <tr><td><code>stocks</code></td><td>Niveaux de stock (nom_produit, quantite_actuelle, seuil_alerte, statut)</td></tr>
+        <tr><td><code>commandes</code></td><td>Commandes fournisseurs (produit_id, quantite, fournisseur, statut)</td></tr>
+        <tr><td><code>alertes</code></td><td>Journal d'alertes (type, niveau, message, traitee, created_at)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout warning">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <h4>Realtime à activer</h4>
+        <p>Dans Supabase → Database → Replication, activer la publication Realtime pour les tables <code>mesures_iot</code>, <code>boards</code>, <code>alertes</code>, <code>stocks</code>, <code>commandes</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 5. DEMARRAGE A à Z ══ -->
+  <div class="section page-break" id="sec5">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>Démarrage du projet (A à Z)</h2>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-icon">✅</div>
+      <div class="callout-body">
+        <h4>Ordre recommandé</h4>
+        <p>Démarrer Supabase (cloud, toujours actif) → Démarrer le backend → Brancher les ESP32 → Ouvrir le dashboard.</p>
+      </div>
+    </div>
+
+    <h3>Étape 1 — Démarrer le backend</h3>
+    <pre><code># Terminal 1 — depuis le dossier racine du projet
+cd Desktop/proj/backend
+
+# Mode développement (redémarrage automatique)
+npm run dev
+
+# OU mode production
+node src/index.js
+
+# Sortie attendue :
+# [API] Serveur démarré sur http://localhost:3000
+# [MQTT] Connecté au broker HiveMQ
+# [MQTT] Abonné au topic 3SMS</code></pre>
+
+    <h3>Étape 2 — Accéder au dashboard</h3>
+    <pre><code># Ouvrir dans le navigateur
+http://localhost:3000
+
+# Page de login : admin@gmail.com / admin123
+# Redirection automatique vers le dashboard après login</code></pre>
+
+    <h3>Étape 3 — Brancher les ESP32</h3>
+    <pre><code># Les ESP32 se connectent automatiquement au WiFi enregistré
+# Chaque board publie toutes les 1 seconde sur MQTT topic: 3SMS
+# Le backend reçoit et stocke en temps réel dans Supabase
+
+# Vérification dans le terminal backend :
+# [MQTT] Board 1: 22.30°C / 48% / alarme=false
+# [MQTT] Board 2: 21.50°C / 52% / alarme=false
+# [MQTT] Board 3: 23.10°C / 45% / alarme=false</code></pre>
+
+    <h3>Étape 4 — Lancer les tests</h3>
+    <pre><code># Depuis le dossier racine (Desktop/proj)
+cd Desktop/proj
+
+# Installer les dépendances de test
+npm install
+
+# Installer les navigateurs Playwright (1 seule fois)
+npx playwright install chromium
+
+# Lancer tous les tests
+npm test
+# OU
+npx playwright test
+
+# Mode visuel (voir les tests en direct)
+npm run test:headed
+
+# Rapport HTML après les tests
+npm run test:report</code></pre>
+
+    <h3>Résultats attendus</h3>
+    <pre><code>Running 21 tests using 1 worker
+
+  ✓ Auth › redirige vers login si pas de session
+  ✓ Auth › formulaire login a les bons champs
+  ✓ Dashboard › affiche 2 KPI cards + 3 sensor cards
+  ✓ Dashboard › KPI température format XX.XX°C
+  ✓ Dashboard › KPI humidité affiche une valeur
+  ✓ Dashboard › statut système OK ou ALERTE
+  ✓ Dashboard › graphe IoT visible
+  ✓ Dashboard › connexion Supabase indiquée
+  ✓ Navigation › navigate → Commandes
+  ✓ Navigation › navigate → Capteurs IoT
+  ... (20 tests passed, 1 skipped)
+
+  20 passed (45s)</code></pre>
+  </div>
+
+  <!-- ══ 6. PAGES ET FONCTIONNALITÉS ══ -->
+  <div class="section page-break" id="sec6">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Pages et fonctionnalités</h2>
+    </div>
+
+    <h3>🏠 Dashboard (page principale)</h3>
+    <p>La page d'accueil affiche une vue synthétique de tout le système :</p>
+    <ul>
+      <li><strong>2 KPI Cards</strong> — Nombre de produits en alerte + commandes en attente</li>
+      <li><strong>3 Sensor Cards</strong> — Stock A (rouge), Stock B (bleu), Stock C (vert) avec T°, humidité, pression en temps réel</li>
+      <li><strong>Graphe IoT</strong> — 20 dernières mesures toutes Stocks confondues (température + humidité)</li>
+      <li><strong>Tableau Stocks</strong> — Aperçu des niveaux de stock avec statuts</li>
+      <li><strong>Alertes actives</strong> — 5 dernières alertes non traitées</li>
+    </ul>
+    <div class="callout info">
+      <div class="callout-icon">⚡</div>
+      <div class="callout-body"><h4>Temps réel</h4><p>Le dashboard utilise Supabase Realtime (WebSocket) pour mettre à jour automatiquement les valeurs capteurs, alertes et stocks sans rechargement. Fallback polling toutes les 30 secondes si Realtime indisponible.</p></div>
+    </div>
+
+    <h3>📡 Capteurs IoT</h3>
+    <p>Vue détaillée par Stock avec :</p>
+    <ul>
+      <li>3 cartes capteurs avec dernières valeurs live</li>
+      <li>3 onglets de graphiques — <strong>Stock A</strong>, <strong>Stock B</strong>, <strong>Stock C</strong> — chacun affiche les 20 dernières mesures de son board uniquement</li>
+      <li>Tableau historique des mesures avec horodatage</li>
+    </ul>
+
+    <h3>🛒 Commandes</h3>
+    <ul>
+      <li>Tableau de toutes les commandes avec statut (En attente, Validée, Livrée, Annulée)</li>
+      <li>Bouton <strong>Nouvelle commande</strong> — formulaire de création</li>
+      <li>Actions par commande : valider, annuler</li>
+    </ul>
+
+    <h3>🚨 Alertes</h3>
+    <ul>
+      <li>Liste de toutes les alertes avec niveau (critical, warning, info)</li>
+      <li>Bouton <strong>Acquitter</strong> pour marquer une alerte comme traitée</li>
+      <li>Badge de compteur dans la navigation latérale</li>
+    </ul>
+
+    <h3>📦 Stocks Auto</h3>
+    <ul>
+      <li>Tableau de gestion des stocks de pièces automobiles</li>
+      <li>Édition en ligne des seuils d'alerte et quantités</li>
+      <li>Statuts : <span class="badge badge-green">OK</span> <span class="badge badge-orange">ALERTE</span> <span class="badge badge-red">CRITIQUE</span></li>
+    </ul>
+
+    <h3>📡 Boards WiFi</h3>
+    <ul>
+      <li>Grille des 3 ESP32 avec statut en ligne/hors ligne en <strong>temps réel</strong></li>
+      <li>Informations WiFi live : SSID, adresse IP, signal RSSI avec barre de force</li>
+      <li>Qualité signal : Excellent (&gt; -50 dBm) / Bon / Faible / Très faible</li>
+      <li>Mise à jour automatique via Supabase Realtime à chaque message MQTT reçu</li>
+    </ul>
+
+    <h3>⚙️ Paramètres</h3>
+    <ul>
+      <li>Seuils d'alerte IoT configurables (T° min/max, humidité min/max)</li>
+      <li>Seuils de stock par produit</li>
+      <li>Bouton de déconnexion</li>
+    </ul>
+  </div>
+
+  <!-- ══ 7. FIRMWARE ══ -->
+  <div class="section page-break" id="sec7">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2>Firmware ESP32 — Logique embarquée</h2>
+    </div>
+
+    <h3>Bibliothèques utilisées</h3>
+    <table>
+      <thead><tr><th>Bibliothèque</th><th>Rôle</th></tr></thead>
+      <tbody>
+        <tr><td>WiFi.h</td><td>Connexion WiFi ESP32</td></tr>
+        <tr><td>WiFiClientSecure.h</td><td>Client TLS pour MQTT sécurisé</td></tr>
+        <tr><td>PubSubClient</td><td>Client MQTT (publish/subscribe)</td></tr>
+        <tr><td>Adafruit_BME280</td><td>Lecture capteur T°/humidité/pression I²C</td></tr>
+        <tr><td>ArduinoJson</td><td>Sérialisation JSON du payload MQTT</td></tr>
+        <tr><td>NextTM1637</td><td>Affichage 7 segments (température affichée)</td></tr>
+        <tr><td>WiFiManager</td><td>Portail de configuration WiFi (AP mode)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Payload MQTT envoyé</h3>
+    <pre><code>{
+  "Stock_id":   "Stock_3",       // Identifiant du board (1, 2 ou 3)
+  "temperature": 22.50,          // °C (BME280)
+  "humidite":    48.20,          // % (BME280)
+  "pression":    1013.25,        // hPa (BME280)
+  "alarme":      false,          // true si T° hors [15-25] OU humidité hors [30-60]
+  "button":      false,          // true si bouton physique pressé
+  "ssid":        "MonWiFi",      // Réseau WiFi connecté
+  "ip":          "192.168.1.42", // Adresse IP locale
+  "rssi":        -62             // Force signal WiFi en dBm
+}</code></pre>
+
+    <h3>Logique d'alerte</h3>
+    <ul>
+      <li>Condition normale : <code>15°C ≤ T° ≤ 25°C</code> ET <code>30% ≤ humidité ≤ 60%</code></li>
+      <li>Si hors seuils → <code>alarmeActive = true</code> → LED rouge + buzzer actifs</li>
+      <li>Retour automatique à l'état normal dès que les valeurs repassent dans la plage</li>
+      <li>Bouton physique (GPIO 35) : force l'arrêt d'alarme même en condition de danger</li>
+    </ul>
+
+    <h3>Affichage TM1637 (7 segments)</h3>
+    <ul>
+      <li>Mode normal : affiche la température avec 2 décimales (ex: <code>22.50</code>)</li>
+      <li>Mode alarme : clignotement "SOS" (<code>505</code>) à 500ms d'intervalle</li>
+      <li>Au démarrage : affiche <code>8888</code> (test de tous les segments)</li>
+    </ul>
+
+    <h3>Connexion WiFi — WiFiManager</h3>
+    <p>Si le bouton est maintenu au démarrage : réinitialise les credentials WiFi. L'ESP32 passe en mode Access Point <code>ESP32_Config</code>. Se connecter dessus, ouvrir <code>192.168.4.1</code> pour configurer le WiFi via interface web embarquée.</p>
+
+    <h3>Pins utilisés</h3>
+    <table>
+      <thead><tr><th>Pin GPIO</th><th>Fonction</th></tr></thead>
+      <tbody>
+        <tr><td>GPIO 32</td><td>LED verte (état normal)</td></tr>
+        <tr><td>GPIO 33</td><td>LED rouge (alarme)</td></tr>
+        <tr><td>GPIO 26</td><td>Buzzer (alarme sonore)</td></tr>
+        <tr><td>GPIO 35</td><td>Bouton (INPUT_PULLUP) — reset alarme / config WiFi</td></tr>
+        <tr><td>GPIO 18</td><td>TM1637 CLK (afficheur 7 seg)</td></tr>
+        <tr><td>GPIO 5</td><td>TM1637 DIO (afficheur 7 seg)</td></tr>
+        <tr><td>I²C (21/22)</td><td>BME280 (adresse 0x76 ou 0x77)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ 8. BASE DE DONNÉES ══ -->
+  <div class="section page-break" id="sec8">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <h2>Base de données — Schéma Supabase</h2>
+    </div>
+
+    <h3>Table <code>mesures_iot</code></h3>
+    <pre><code>id           bigint       PRIMARY KEY (auto)
+temperature  numeric      Température en °C
+humidite     numeric      Humidité en %
+pression     numeric      Pression en hPa
+alerte       boolean      true si alarme active
+status       text         'normal' | 'alerte'
+board_id     integer      FK → boards.id (1, 2 ou 3)
+created_at   timestamptz  Date/heure insertion</code></pre>
+
+    <h3>Table <code>boards</code></h3>
+    <pre><code>id           integer      PRIMARY KEY
+nom          text         Ex: "Board 1 - Stock A"
+statut       text         'online' | 'offline'
+ssid         text         Réseau WiFi connecté
+ip_address   text         Adresse IP locale
+rssi         integer      Signal WiFi en dBm
+firmware_ver text         Ex: "1.0.0"
+derniere_vue timestamptz  Dernière mise à jour</code></pre>
+
+    <h3>Table <code>stocks</code></h3>
+    <pre><code>id                integer   PRIMARY KEY
+nom_produit       text      Nom de la pièce
+quantite_actuelle integer   Stock actuel
+seuil_alerte      integer   Seuil déclenchant l'alerte
+statut            text      'OK' | 'ALERTE' | 'CRITIQUE'</code></pre>
+
+    <h3>Table <code>commandes</code></h3>
+    <pre><code>id           bigint   PRIMARY KEY
+produit_id   integer  FK → stocks.id
+quantite     integer
+fournisseur  text
+statut       text     'en_attente' | 'validee' | 'livree' | 'annulee'
+created_at   timestamptz</code></pre>
+
+    <h3>Table <code>alertes</code></h3>
+    <pre><code>id         bigint      PRIMARY KEY
+type       text        'iot_temperature' | 'stock_critique' | ...
+niveau     text        'critical' | 'warning' | 'info'
+message    text        Description lisible
+traitee    boolean     false = active, true = acquittée
+created_at timestamptz</code></pre>
+  </div>
+
+  <!-- ══ 9. API REST ══ -->
+  <div class="section page-break" id="sec9">
+    <div class="section-header">
+      <div class="section-num">9</div>
+      <h2>API REST — Endpoints</h2>
+    </div>
+
+    <table>
+      <thead><tr><th>Méthode</th><th>Route</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge badge-blue">GET</span></td><td><code>/api/stock</code></td><td>Liste tous les produits en stock</td></tr>
+        <tr><td><span class="badge badge-blue">GET</span></td><td><code>/api/stock/alertes</code></td><td>Produits sous seuil (ALERTE / CRITIQUE)</td></tr>
+        <tr><td><span class="badge badge-green">POST</span></td><td><code>/api/stock/commande</code></td><td>Créer une commande fournisseur</td></tr>
+        <tr><td><span class="badge badge-orange">PATCH</span></td><td><code>/api/stock/commande/:id</code></td><td>Valider ou annuler une commande</td></tr>
+        <tr><td><span class="badge badge-green">POST</span></td><td><code>/api/iot/mesure</code></td><td>Insérer une mesure IoT manuelle</td></tr>
+        <tr><td><span class="badge badge-blue">GET</span></td><td><code>/api/iot/mesures</code></td><td>Historique des mesures (param: ?limit=100)</td></tr>
+        <tr><td><span class="badge badge-blue">GET</span></td><td><code>/api/iot/alertes</code></td><td>Alertes non traitées</td></tr>
+        <tr><td><span class="badge badge-orange">PATCH</span></td><td><code>/api/iot/alerte/:id/acquitter</code></td><td>Acquitter une alerte</td></tr>
+        <tr><td><span class="badge badge-blue">GET</span></td><td><code>/</code></td><td>Page login (static dashboard)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Exemples de requêtes</h3>
+    <pre><code># Insérer une mesure manuelle
+curl -X POST http://localhost:3000/api/iot/mesure \
+  -H "Content-Type: application/json" \
+  -d '{"temperature":22.5,"humidity":48,"pressure":1013,"alert":false}'
+
+# Lister les 20 dernières mesures
+curl http://localhost:3000/api/iot/mesures?limit=20
+
+# Créer une commande
+curl -X POST http://localhost:3000/api/stock/commande \
+  -H "Content-Type: application/json" \
+  -d '{"produit_id":1,"quantite":50,"fournisseur":"AutomotivePro"}'
+
+# Valider une commande (id=5)
+curl -X PATCH http://localhost:3000/api/stock/commande/5 \
+  -H "Content-Type: application/json" \
+  -d '{"statut":"validee"}'</code></pre>
+  </div>
+
+  <!-- ══ 10. TESTS ══ -->
+  <div class="section page-break" id="sec10">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <h2>Tests automatisés Playwright</h2>
+    </div>
+
+    <p>Le projet inclut <strong>21 tests E2E</strong> (20 passants, 1 skippé) couvrant :</p>
+
+    <h3>Suites de tests</h3>
+    <table>
+      <thead><tr><th>Suite</th><th>Tests</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Auth</td><td>3</td><td>Redirection login, champs du formulaire, login avec credentials</td></tr>
+        <tr><td>Dashboard</td><td>6</td><td>KPI cards, format T°, humidité, statut système, graphe, connexion Supabase</td></tr>
+        <tr><td>Navigation</td><td>7</td><td>Navigation vers chaque page (6) + retour dashboard sans timer orphelin</td></tr>
+        <tr><td>Page IoT</td><td>3</td><td>Format température, humidité affichée, graphe visible</td></tr>
+        <tr><td>Page Commandes</td><td>2</td><td>Tableau visible, bouton nouvelle commande</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Configuration Playwright</h3>
+    <pre><code>// playwright.config.js
+module.exports = {
+  use: {
+    baseURL: 'http://localhost:3000',
+    screenshot: 'only-on-failure',
+  },
+  webServer: {
+    command: 'node backend/src/index.js',
+    url: 'http://localhost:3000',
+    reuseExistingServer: true,
+  }
+}</code></pre>
+
+    <h3>Commandes tests</h3>
+    <pre><code># Tous les tests (headless)
+npx playwright test
+
+# Un seul fichier
+npx playwright test tests/dashboard.spec.js
+
+# Une seule suite
+npx playwright test --grep "Dashboard"
+
+# Mode headed (voir le navigateur)
+npx playwright test --headed
+
+# Rapport HTML interactif
+npx playwright show-report
+
+# Debug mode (pas à pas)
+npx playwright test --debug</code></pre>
+
+    <div class="callout warning">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <h4>Variable d'environnement</h4>
+        <p>Les tests nécessitent le mot de passe admin : <code>TEST_PASSWORD=admin123 npx playwright test</code>. Sans cette variable, les tests de login sont skippés automatiquement.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 11. REFERENCE RAPIDE ══ -->
+  <div class="section page-break" id="sec11">
+    <div class="section-header">
+      <div class="section-num">11</div>
+      <h2>Commandes de référence rapide</h2>
+    </div>
+
+    <h3>Backend</h3>
+    <pre><code>cd Desktop/proj/backend
+
+npm install              # Installer les dépendances
+node src/index.js        # Démarrer le serveur (port 3000)
+npm run dev              # Démarrer avec nodemon (auto-restart)
+
+# Variables d'environnement (.env)
+SUPABASE_URL=https://gaohrhmvmggnqvjzfble.supabase.co
+SUPABASE_ANON_KEY=eyJhbGci...
+PORT=3000</code></pre>
+
+    <h3>Tests</h3>
+    <pre><code>cd Desktop/proj
+
+npm install                              # Installer Playwright
+npx playwright install chromium          # Installer navigateur (1 seule fois)
+npm test                                 # Lancer tous les tests
+npx playwright test --headed             # Tests avec navigateur visible
+npx playwright test --grep "Dashboard"  # Filtrer par suite
+npx playwright show-report               # Ouvrir rapport HTML</code></pre>
+
+    <h3>Firmware ESP32</h3>
+    <pre><code># Dans PlatformIO (VS Code)
+# Modifier src/main.cpp ligne ~203 :
+const char* s = "Stock_1";  // 1, 2 ou 3 selon le board
+
+# Bouton Upload (→) pour compiler et flasher
+# Monitor série : 115200 baud
+
+# Reset WiFi : maintenir bouton GPIO35 au démarrage
+# Portail de config : se connecter à "ESP32_Config" (AP WiFi)</code></pre>
+
+    <h3>Accès dashboard</h3>
+    <pre><code>URL:      http://localhost:3000
+Login:    admin@gmail.com
+Mot de passe: admin123
+
+# Supabase Studio (base de données)
+URL: https://supabase.com/dashboard/project/gaohrhmvmggnqvjzfble</code></pre>
+
+    <hr class="divider">
+
+    <div class="callout success">
+      <div class="callout-icon">🚀</div>
+      <div class="callout-body">
+        <h4>Résumé démarrage rapide</h4>
+        <p>
+          1. <code>cd Desktop/proj/backend &amp;&amp; node src/index.js</code><br>
+          2. Ouvrir <strong>http://localhost:3000</strong><br>
+          3. Login avec <strong>admin@gmail.com</strong> / <strong>admin123</strong><br>
+          4. Brancher les ESP32 (WiFi + MQTT automatiques)<br>
+          5. Les données apparaissent en temps réel sur le dashboard
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:40px 0;color:var(--text-muted);font-size:12px;border-top:1px solid var(--border)">
+    Documentation 3SMS — Smart Stock &amp; Storage Monitoring System — Avril 2026<br>
+    ESP32 / MQTT / Supabase / Node.js / Chart.js / Playwright
+  </div>
+
+</div>
+</body>
+</html>

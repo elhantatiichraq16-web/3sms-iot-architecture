@@ -1,0 +1,12 @@
+﻿node_modules/
+.env
+.env.local
+dist/
+.pio/libdeps/
+.pio/build/
+.vscode/
+.zencoder/
+.zenflow/
+.claude/
+*.log
+test-results/
